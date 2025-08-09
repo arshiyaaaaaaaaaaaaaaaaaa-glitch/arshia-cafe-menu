@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>منوی صبحانه - Cafe Arshia</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff, #5a1a1a); /* سفید به زرشکی تیره */
+    color: black;
+    margin: 0; padding: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #5a1a1a, #fff);
+    padding: 15px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    color: white;
+  }
+  .header .title {
+    margin-left: auto;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  .menu-list {
+    margin: 20px auto;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 15px 20px;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid black;
+  }
+  .menu-item:last-child {
+    border-bottom: none;
+  }
+  .item-name {
+    text-align: right;
+    flex: 1;
+    padding-right: 10px;
+  }
+  .item-price {
+    width: 60px;
+    text-align: left;
+    font-weight: bold;
+    color: black;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Cafe</span>
+  </div>
+
+  <div class="menu-list">
+    <div class="menu-item"><div class="item-name">املت مخصوص</div><div class="item-price">45 T</div></div>
+    <div class="menu-item"><div class="item-name">پنکیک با عسل</div><div class="item-price">38 T</div></div>
+    <div class="menu-item"><div class="item-name">تخم مرغ نیمرو</div><div class="item-price">28 T</div></div>
+    <div class="menu-item"><div class="item-name">کرپ شکلاتی</div><div class="item-price">50 T</div></div>
+    <div class="menu-item"><div class="item-name">ساندویچ صبحانه</div><div class="item-price">40 T</div></div>
+  </div>
+</body>
+</html>
