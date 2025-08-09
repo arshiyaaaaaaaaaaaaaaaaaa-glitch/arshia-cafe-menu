@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arshia Cafe Menu</title>
+<style>
+  /* رنگ زرشکی خیلی تیره و غلیظ */
+  :root {
+    --dark-maroon: #3b0a0a;
+    --light-white: #fdfcfb;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(
+      135deg,
+      var(--light-white) 25%,
+      var(--dark-maroon) 25%,
+      var(--dark-maroon) 50%,
+      var(--light-white) 50%,
+      var(--light-white) 75%,
+      var(--dark-maroon) 75%,
+      var(--dark-maroon) 100%
+    );
+    background-size: 60px 60px; /* الگوی شلخته ولی منظم */
+    color: black;
+  }
+
+  /* نوار بالا */
+  header {
+    background: linear-gradient(90deg, var(--dark-maroon), #5a1b1b);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    color: white;
+  }
+
+  /* نوشته cafe سمت راست */
+  .logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Georgia', serif;
+  }
+
+  /* دکمه ایکون تلفن سمت چپ */
+  .phone-icon {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phone-icon svg {
+    fill: white;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* پنل کشویی */
+  #sidePanel {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--dark-maroon), #5a1b1b);
+    color: white;
+    box-shadow: 3px 0 8px rgba(0,0,0,0.4);
+    padding: 20px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #sidePanel.open {
+    left: 0;
+  }
+
+  /* اطلاعات داخل پنل */
+  #sidePanel h2 {
+    margin-top: 0;
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  #sidePanel p {
+    margin: 6px 0;
+    font-size: 16px;
+  }
+
+  /* متن طراحی توسط ارشیا اسمعیلی */
+  #sidePanel .footer-text {
+    font-size: 12px;
+    color: #ccc;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  /* مرکز صفحه - دکمه ها */
+  main {
+    height: calc(100vh - 50px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  button.menu-btn {
+    background-color: var(--dark-maroon);
+    color: white;
+    font-size: 22px;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 160px;
+  }
+
+  button.menu-btn:hover {
+    background-color: #5a1b1b;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="phone-icon" id="phoneBtn" title="اطلاعات تماس">
+    <!-- آیکون تلفن SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21 11.36 11.36 0 003.58.57 1 1 0 011 1v3.61a1 1 0 01-1 1A19 19 0 013 5a1 1 0 011-1h3.6a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.21 1.11l-2.2 2.2z"/>
+    </svg>
+    <span>تلفن</span>
+  </div>
+  <div class="logo-text">cafe</div>
+</header>
+
+<!-- پنل کشویی -->
+<div id="sidePanel">
+  <div>
+    <h2>اطلاعات کافه</h2>
+    <p>شماره تماس: 0912 345 6789</p>
+    <p>آدرس: خیابان آزادی، پلاک 123</p>
+    <p>اینستاگرام: @arshia_cafe</p>
+  </div>
+  <div class="footer-text">Designed by Arshia Esmaeili</div>
+</div>
+
+<main>
+  <button class="menu-btn" onclick="window.open('breakfast.html', '_blank')">منوی صبحانه</button>
+  <button class="menu-btn" onclick="window.open('cafe.html', '_blank')">منوی کافه</button>
+</main>
+
+<script>
+  const phoneBtn = document.getElementById('phoneBtn');
+  const sidePanel = document.getElementById('sidePanel');
+
+  phoneBtn.addEventListener('click', () => {
+    if (sidePanel.classList.contains('open')) {
+      sidePanel.classList.remove('open');
+    } else {
+      sidePanel.classList.add('open');
+    }
+  });
+
+  // کلیک بیرون پنل پنل بسته شود
+  window.addEventListener('click', (e) => {
+    if (!sidePanel.contains(e.target) && !phoneBtn.contains(e.target)) {
+      sidePanel.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
